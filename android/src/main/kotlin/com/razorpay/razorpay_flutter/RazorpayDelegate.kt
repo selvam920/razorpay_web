@@ -56,6 +56,13 @@ class RazorpayDelegate(private val activity: Activity) :
         pendingResult = result
 
         val options = JSONObject(arguments)
+        // Checkout locks a phone to portrait in BaseCheckoutActivity.onCreate
+        // unless allow_rotation is set. Android 16 ignores that lock on large
+        // screens (foldables, tablets), so never ask for it: the web checkout
+        // lays out in any size and orientation. A caller's own value wins.
+        if (!options.has("allow_rotation")) {
+            options.put("allow_rotation", true)
+        }
         if (activity.packageName.equals(packageName, ignoreCase = true)) {
             val intent = Intent(activity, CheckoutActivity::class.java).apply {
                 putExtra("OPTIONS", options.toString())

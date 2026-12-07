@@ -1,5 +1,12 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
     <application>
-
+        <!-- Checkout may rotate and resize (allow_rotation, see
+             RazorpayDelegate): a fold/unfold or a window resize must not
+             restart it mid-payment, so it handles those changes itself. -->
+        <activity
+            android:name="com.razorpay.CheckoutActivity"
+            android:configChanges="keyboard|keyboardHidden|orientation|screenSize|smallestScreenSize|screenLayout|density"
+            tools:replace="android:configChanges" />
     </application>
 </manifest>
